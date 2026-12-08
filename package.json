@@ -1,13 +1,13 @@
 {
   "name": "@tars/config",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "types": "tars-config.d.ts",
   "description": "TARS 框架中用于获取服务配置文件",
   "main": "index.js",
   "dependencies": {
-    "@tars/rpc": "latest",
-    "@tars/stream": "latest",
-    "@tars/utils": "latest"
+    "@tars/rpc": "^2.0.17",
+    "@tars/stream": "^2.1.2",
+    "@tars/utils": "^2.1.0"
   },
   "repository": {
     "type": "git",
