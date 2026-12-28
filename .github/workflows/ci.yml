@@ -21,15 +21,4 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - name: Check JavaScript syntax
         run: git ls-files -z -- '*.js' | xargs -0 -n1 node --check
-      - name: Test package
-        run: |
-          node <<'JS'
-          const assert = require('node:assert/strict');
-          const Config = require('.');
-          const values = { app: 'Demo', server: 'Hello', localip: '127.0.0.1' };
-          const config = new Config({ get(key, fallback) {
-            return values[key.split('.').pop()] ?? fallback;
-          } });
-          assert.equal(config.app, 'Demo');
-          assert.equal(config.ConfigObj, 'tars.tarsconfig.ConfigObj');
-          JS
+      - run: node --test test/regression.js
