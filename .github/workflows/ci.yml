@@ -1,0 +1,35 @@
+name: Node.js build and tests
+
+on:
+  push:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: git ls-files -z -- '*.js' | xargs -0 -n1 node --check
+      - name: Test package
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const Config = require('.');
+          const values = { app: 'Demo', server: 'Hello', localip: '127.0.0.1' };
+          const config = new Config({ get(key, fallback) {
+            return values[key.split('.').pop()] ?? fallback;
+          } });
+          assert.equal(config.app, 'Demo');
+          assert.equal(config.ConfigObj, 'tars.tarsconfig.ConfigObj');
+          JS
