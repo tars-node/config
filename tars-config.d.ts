@@ -29,7 +29,7 @@ declare class TarsConfig extends EventEmitter {
   loadList (options?: TarsConfig.TarsConfigOptions): Promise<string[]>
 
   /** 获取配置文件内容 */
-  loadConfig (): Promise<TarsConfig.Config[]>
+  loadConfig (options?: TarsConfig.TarsConfigOptions): Promise<TarsConfig.Config[]>
   loadConfig<T = any> (fileName: string, options?: TarsConfig.TarsConfigOptions): Promise<T>
   loadConfig (fileNames: string[], options?: TarsConfig.TarsConfigOptions): Promise<TarsConfig.Config[]>
 }
@@ -37,7 +37,9 @@ declare class TarsConfig extends EventEmitter {
 declare namespace TarsConfig {
   interface TarsConfigOptions {
     format?: 'C' | 'JSON' | 'TEXT',
-    location?: 'SERVER' | 'APP'
+    location?: 'SERVER' | 'APP',
+    /** 配置内容及文件名的编码，默认 UTF-8；老 TAF 平台可指定 gbk。 */
+    encoding?: string
   }
 
   interface Config<T = any> {

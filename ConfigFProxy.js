@@ -182,7 +182,7 @@ var __tars_Config$ListAllConfigByInfo$EN = function (configInfo) {
     return os.getBinBuffer();
 };
 
-var __tars_Config$ListAllConfigByInfo$DE = function (data) {
+var __tars_Config$ListAllConfigByInfo$DE = function (data, raw) {
     try {
         var is = new TarsStream.TarsInputStream(data.response.sBuffer);
         return {
@@ -191,7 +191,7 @@ var __tars_Config$ListAllConfigByInfo$DE = function (data) {
                 "costtime" : data.request.costtime,
                 "return" : is.readInt32(0, true, 0),
                 "arguments" : {
-                    "vf" : is.readList(2, true, TarsStream.List(TarsStream.String))
+                    "vf" : is.readList(2, true, TarsStream.List(TarsStream.String, raw))
                 }
             }
         };
@@ -219,8 +219,11 @@ var __tars_Config$ListAllConfigByInfo$ER = function (data) {
     }
 };
 
-tars.ConfigProxy.prototype.ListAllConfigByInfo = function (configInfo) {
-    return this._worker.tars_invoke("ListAllConfigByInfo", __tars_Config$ListAllConfigByInfo$EN(configInfo), arguments[arguments.length - 1]).then(__tars_Config$ListAllConfigByInfo$DE, __tars_Config$ListAllConfigByInfo$ER);
+tars.ConfigProxy.prototype.ListAllConfigByInfo = function (configInfo, options) {
+    var raw = !!(options && options.raw === true);
+    return this._worker.tars_invoke("ListAllConfigByInfo", __tars_Config$ListAllConfigByInfo$EN(configInfo), arguments[arguments.length - 1]).then(function(data) {
+        return __tars_Config$ListAllConfigByInfo$DE(data, raw);
+    }, __tars_Config$ListAllConfigByInfo$ER);
 };
 
 var __tars_Config$ListConfig$EN = function (app, server) {
@@ -518,7 +521,7 @@ var __tars_Config$loadConfigByInfo$EN = function (configInfo) {
     return os.getBinBuffer();
 };
 
-var __tars_Config$loadConfigByInfo$DE = function (data) {
+var __tars_Config$loadConfigByInfo$DE = function (data, raw) {
     try {
         var is = new TarsStream.TarsInputStream(data.response.sBuffer);
         return {
@@ -527,7 +530,7 @@ var __tars_Config$loadConfigByInfo$DE = function (data) {
                 "costtime" : data.request.costtime,
                 "return" : is.readInt32(0, true, 0),
                 "arguments" : {
-                    "config" : is.readString(2, true, "")
+                    "config" : is.readString(2, true, "", raw)
                 }
             }
         };
@@ -555,8 +558,11 @@ var __tars_Config$loadConfigByInfo$ER = function (data) {
     }
 };
 
-tars.ConfigProxy.prototype.loadConfigByInfo = function (configInfo) {
-    return this._worker.tars_invoke("loadConfigByInfo", __tars_Config$loadConfigByInfo$EN(configInfo), arguments[arguments.length - 1]).then(__tars_Config$loadConfigByInfo$DE, __tars_Config$loadConfigByInfo$ER);
+tars.ConfigProxy.prototype.loadConfigByInfo = function (configInfo, options) {
+    var raw = !!(options && options.raw === true);
+    return this._worker.tars_invoke("loadConfigByInfo", __tars_Config$loadConfigByInfo$EN(configInfo), arguments[arguments.length - 1]).then(function(data) {
+        return __tars_Config$loadConfigByInfo$DE(data, raw);
+    }, __tars_Config$loadConfigByInfo$ER);
 };
 
 

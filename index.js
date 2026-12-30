@@ -38,6 +38,13 @@ var LOCATION = {
 var CONFIG_OBJ = "tars.tarsconfig.ConfigObj";
 var TIMEOUT = 30 * 1000;
 
+function decodeContent(content, encoding) {
+	if (Buffer.isEncoding(encoding)) {
+		return content.toString(encoding);
+	}
+	return new util.TextDecoder(encoding, {ignoreBOM: true}).decode(content);
+}
+
 function TarsConfig(obj) {
 	var parser;
 
@@ -127,16 +134,19 @@ TarsConfig.prototype._loadSingleConfig = function(filename, options) {
 		this._init();
 	}
 
-	return this._client.loadConfigByInfo(info).then(function(resp) {
+	return this._client.loadConfigByInfo(info, {raw: !!opts.encoding}).then(function(resp) {
 		var content = resp.response.arguments.config, format = FORMAT.C;
 
+		if (opts.encoding) {
+			content = decodeContent(content, opts.encoding);
+		}
 		if (FORMAT.hasOwnProperty(opts.format)) {
 			format = opts.format;
 		}
 		switch (format) {
 			case FORMAT.C : {
 				var parser = new ConfigParser();
-				parser.parseText(content, "utf8");
+				parser.parseText(content);
 				return parser.data;
 			}
 			case FORMAT.JSON : {
@@ -185,8 +195,11 @@ TarsConfig.prototype.loadList = function(options) {
 		this._init();
 	}
 
-	return this._client.ListAllConfigByInfo(info).then(function(resp) {
-		return resp.response.arguments.vf.value;
+	return this._client.ListAllConfigByInfo(info, {raw: !!opts.encoding}).then(function(resp) {
+		var files = resp.response.arguments.vf.value;
+		return opts.encoding ? files.map(function(filename) {
+			return decodeContent(filename, opts.encoding);
+		}) : files;
 	});
 };
 
